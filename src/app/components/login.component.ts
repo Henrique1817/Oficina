@@ -57,8 +57,10 @@ export class LoginComponent {
     try {
       const role = await this.auth.login(this.email, this.password);
       this.router.navigate([role === 'manager' ? '/manager' : '/mechanic']);
-    } catch {
-      alert('Email ou senha inválidos');
+    } catch (e: any) {
+      const msg = e?.error?.message || e?.message || 'Email ou senha inválidos';
+      alert(msg);
+      console.error('Login error:', e);
     }
   }
 }

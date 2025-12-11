@@ -1,0 +1,273 @@
+// navbar.scss
+
+// Theme variables
+$bg-dark: #343a40;
+$bg-darker: #23272b;
+$accent: #4f7cff;
+$text: #e7edf3;
+$text-dim: #9aa7b6;
+$border: #1c191b;
+$success: #2ecc71;
+$warning: #f5a623;
+$error: #ff5c5c;
+
+$shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+$radius: 14px;
+
+$collapsed-w: 72px;   // collapsed sidebar width
+$expanded-w: 280px;   // expanded sidebar width
+$hover-zone-w: 28px;  // invisible zone to trigger expand on hover
+$transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+
+// Root wrapper contains both the hover zone and the sidebar.
+// Place this at app root or component container.
+.navbar-wrap {
+  position: fixed;
+  inset: 0 auto 0 0; // top:0 right:auto bottom:0 left:0
+  width: $expanded-w; // logical container width (for hover area)
+  pointer-events: none; // allow clicks to pass except children override
+  z-index: 1000;
+
+  // The invisible area that triggers expansion when hovered.
+  .hover-zone {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: $hover-zone-w;
+    pointer-events: auto;
+    background: transparent;
+  }
+
+  // Actual sidebar
+  .navbar {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    height: calc(100vh - 32px);
+    width: $collapsed-w;
+    pointer-events: auto;
+    background: linear-gradient(180deg, $bg-dark 0%, $bg-darker 100%);
+    border: 1px solid rgba($border, 0.65);
+    border-radius: $radius;
+    box-shadow: $shadow-lg;
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition:
+      width $transition,
+      box-shadow $transition,
+      transform $transition;
+
+    // Subtle slide-in when expanding
+    transform: translateX(0);
+
+    // Header area (logo/user)
+    .nav-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-bottom: 1px solid rgba($border, 0.65);
+
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, lighten($bg-dark, 8%) 0%, $bg-darker 70%);
+        // border: 1px solid rgba($border, 0.8);
+      }
+
+      .brand {
+        color: $text;
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: 0.2px;
+        opacity: 0; // hidden when collapsed
+        transform: translateY(4px);
+        transition: opacity $transition, transform $transition;
+      }
+    }
+
+    // Navigation list
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      padding: 8px;
+      gap: 4px;
+      overflow: auto;
+
+      .nav-item {
+        position: relative;
+        display: grid;
+        grid-template-columns: 40px 1fr auto;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        color: $text-dim;
+        transition:
+          background $transition,
+          color $transition;
+
+        // icon container
+        .icon {
+          width: 24px;
+          height: 24px;
+          display: grid;
+          place-items: center;
+          color: lighten($text-dim, 8%);
+        }
+
+        // label
+        .label {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          opacity: 0; // hidden when collapsed
+          transition: opacity $transition;
+        }
+
+        // badge/status (optional)
+        .badge {
+          font-size: 11px;
+          padding: 2px 8px;
+          border-radius: 999px;
+          background: rgba($accent, 0.16);
+          color: lighten($accent, 16%);
+          border: 1px solid rgba($accent, 0.35);
+          opacity: 0; // hidden when collapsed
+          transition: opacity $transition, transform $transition;
+          transform: translateX(-6px);
+        }
+
+        &:hover {
+          background: rgba($accent, 0.08);
+          color: $text;
+          .icon { color: $text; }
+        }
+
+        &.active {
+          background: linear-gradient(90deg, rgba($accent, 0.18), rgba($accent, 0.06));
+          color: $text;
+          .icon { color: $accent; }
+          &::after {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            border-radius: 2px;
+            background: $accent;
+            box-shadow: 0 0 12px rgba($accent, 0.6);
+          }
+        }
+      }
+    }
+
+    // Footer actions
+    .nav-footer {
+      margin-top: auto;
+      padding: 10px 12px;
+      border-top: 1px solid ;
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      align-items: center;
+      gap: 12px;
+
+      .label {
+        color: $text-dim;
+        opacity: 0; // hidden when collapsed
+        transition: opacity $transition;
+      }
+
+      .theme-switch {
+        width: 36px;
+        height: 22px;
+        border-radius: 999px;
+        background: rgba($border, 0.8);
+        border: 1px solid rgba($border, 0.9);
+        position: relative;
+
+        &::before {
+          content: "";
+          position: absolute;
+          top: 50%;
+          left: 4px;
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          background: $text;
+          transform: translateY(-50%);
+          transition: left $transition;
+        }
+
+        &.on::before {
+          left: calc(100% - 18px);
+        }
+      }
+    }
+  }
+
+  // Expand behavior:
+  // Hovering over either the hover-zone OR the navbar itself expands the sidebar.
+  &:hover .navbar,
+  .navbar:hover {
+    width: $expanded-w;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+
+    .nav-header .brand,
+    .nav-list .nav-item .label,
+    .nav-list .nav-item .badge,
+    .nav-footer .label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-list .nav-item .badge {
+      transform: translateX(0);
+    }
+  }
+
+  // When the pointer leaves the navbar-wrap (hover-zone + sidebar),
+  // it collapses automatically (no JS required).
+}
+
+// Optional: narrow screens keep it expanded when user is interacting near left edge.
+@media (max-width: 640px) {
+  .navbar-wrap {
+    width: $expanded-w;
+
+    .navbar {
+      left: 8px;
+      top: 8px;
+      height: calc(100vh - 16px);
+      border-radius: 12px;
+    }
+  }
+}
+
+// Example utility classes for color states (can be used as badges or icons)
+.badge-success { background: rgba($success, 0.16); color: lighten($success, 16%); border-color: rgba($success, 0.35); }
+.badge-warning { background: rgba($warning, 0.16); color: darken($warning, 6%); border-color: rgba($warning, 0.35); }
+.badge-error   { background: rgba($error, 0.16); color: lighten($error, 8%); border-color: rgba($error, 0.35); }
+
+// Scrollbar styling (dark, minimal)
+.navbar::-webkit-scrollbar,
+.nav-list::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.navbar::-webkit-scrollbar-thumb,
+.nav-list::-webkit-scrollbar-thumb {
+  // background: rgba($border, 0.9);
+  border-radius: 8px;
+}
+/* .navbar::-webkit-scrollbar-track,
+.nav-list::-webkit-scrollbar-track {
+  background: rgba($bg-darker, 0.6);
+} */

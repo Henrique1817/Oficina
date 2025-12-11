@@ -1,3 +1,4 @@
+// Serviço de autenticação para gerenciar login, logout e estado do usuário
 import { Injectable, signal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { firstValueFrom } from "rxjs"; // RxJS é fraemework
@@ -9,12 +10,12 @@ export interface AuthUser {
 }
 
 const STORAGE_KEY = 'auth_user';
-const API_URL = 'http://localhost:3000/auth/login';
+const API_URL = '/api'; // URL do backend
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   constructor(private http: HttpClient) {}
-  user = signal<AuthUser | null>(this.load()); 
+  user = signal<AuthUser | null>(this.load());
 
   async login(email: string, password: string): Promise<UserRole> {
     const auth = await firstValueFrom(
@@ -30,16 +31,7 @@ export class AuthService {
     localStorage.removeItem(STORAGE_KEY);
   }
 
-  private resolveRole(email: string, _password?: string): UserRole {
-    const lower = email.toLowerCase();
-    if (lower.endsWith('@manager.com')) {
-      return 'manager';
-    }
-    if (lower.endsWith('@mecanico.com')) {
-      return 'mechanic';
-    }
-    throw new Error('Email com domínio desconhecido');
-  }
+  // papel do usuário é retornado pelo backend; não é necessário deduzir pelo domínio
 
   private load(): AuthUser | null {
     const raw = localStorage.getItem(STORAGE_KEY);

@@ -1,3 +1,4 @@
+// O papel do guard é proteger rotas que precisam de um papel específico do usuário
 import { inject, Inject } from "@angular/core";
 import { CanActivateFn, Router, ActivatedRouteSnapshot } from "@angular/router";
 /* CanActivateFn é uma função que define se uma rota pode ser ativada ou não

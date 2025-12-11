@@ -1,3 +1,4 @@
+// O papel do interceptor é adicionar o token JWT a cada requisição HTTP feita pelo aplicativo Angular
 import { HttpInterceptor, HttpInterceptorFn } from "@angular/common/http";
 
 const STORAGE_KEY = 'auth_user';

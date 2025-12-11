@@ -1,0 +1,56 @@
+<!-- Sidebar wrapper with hover zone (matches navbar.scss) -->
+<div class="navbar-wrap">
+  <div class="hover-zone" aria-hidden="true"></div>
+
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <!-- Header: avatar + brand -->
+    <div class="nav-header">
+      <div class="avatar" aria-hidden="true"></div>
+      <div class="brand">MinhaApp</div>
+    </div>
+
+    <!-- Navigation list -->
+    <div class="nav-list" role="menu">
+      <a class="nav-item" routerLink="/manager" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" role="menuitem" aria-label="Início">
+        <span class="icon">🏠</span>
+        <span class="label">Início</span>
+        <span class="badge">Hoje</span>
+      </a>
+
+      <a class="nav-item" routerLink="/mechanic" routerLinkActive="active" role="menuitem" aria-label="Mecânico">
+        <span class="icon">🔧</span>
+        <span class="label">Mecânico</span>
+        <span class="badge">3</span>
+      </a>
+
+      <a class="nav-item" routerLink="/reports" routerLinkActive="active" role="menuitem" aria-label="Relatórios">
+        <span class="icon">📈</span>
+        <span class="label">Relatórios</span>
+        <span class="badge">Novo</span>
+      </a>
+
+      <a class="nav-item" routerLink="/clients" routerLinkActive="active" role="menuitem" aria-label="Clientes">
+        <span class="icon">👥</span>
+        <span class="label">Clientes</span>
+      </a>
+
+      <a class="nav-item" routerLink="/settings" routerLinkActive="active" role="menuitem" aria-label="Configurações">
+        <span class="icon">⚙️</span>
+        <span class="label">Configurações</span>
+      </a>
+    </div>
+
+    <!-- Footer actions -->
+    <div class="nav-footer">
+      <span class="icon">🌙</span>
+      <span class="label">Tema</span>
+      <button class="theme-switch" type="button"
+              role="switch"
+              [attr.aria-checked]="isDark"
+              (click)="toggleTheme()"
+              (keydown.enter)="toggleTheme()"
+              (keydown.space)="toggleTheme()"
+              tabindex="0"></button>
+    </div>
+  </nav>
+</div>

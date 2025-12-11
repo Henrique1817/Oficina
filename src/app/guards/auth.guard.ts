@@ -1,3 +1,4 @@
+// O papel do guard é proteger rotas que precisam de autenticação
 import { inject } from "@angular/core";
 import { CanActivateFn, Router } from "@angular/router";
 import { AuthService } from "../auth/auth.service";

@@ -1,0 +1,35 @@
+<app-navbar></app-navbar>
+<!-- Sidebar + Manager page layout aligned with navbar and dark theme -->
+<!-- <section class="grid">
+  <article class="card" *ngFor="let k of (kpis$ | async) ?? []">
+    <div class="kpi-header">
+      <span class="kpi-title">{{ k.title }}</span>
+      <span class="chip" [ngClass]="k.chip?.cls">{{ k.chip?.text }}</span>
+    </div>
+    <div class="kpi-value">{{ k.value }}</div>
+    <div class="kpi-sub">{{ k.sub }}</div>
+  </article>
+</section>
+
+<div class="tbody">
+  <div class="row" *ngFor="let o of (orders$ | async) ?? []">
+    <div>{{ o.cliente }}</div>
+    <div>{{ o.veiculo }}</div>
+    <div><span [class]="statusBadge(o.status)">{{ o.status }}</span></div>
+    <div>
+      <div class="progress"><div [style.width.%]="o.progresso"></div></div>
+    </div>
+    <div class="row-actions">
+      <button class="icon-btn" title="Editar" type="button">✏️</button>
+      <button class="icon-btn" title="Detalhes" type="button">🔎</button>
+      <button class="icon-btn" title="Excluir" type="button">🗑️</button>
+    </div>
+  </div>
+</div>
+
+<ul>
+  <li *ngFor="let t of (timeline$ | async) ?? []">
+    <span class="dot" [ngClass]="t.color"></span>
+    <span>{{ t.text }}</span>
+  </li>
+</ul> -->
